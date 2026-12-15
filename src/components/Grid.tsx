@@ -10,7 +10,7 @@ export function Grid({
 }: {
   isVisualizationRunningRef: MutableRefObject<boolean>;
 }) {
-  const { grid, setGrid } = usePathfinding();
+  const { grid, setGrid, drawMode } = usePathfinding();
   const [isMouseDown, setIsMouseDown] = useState(false);
 
   const handleMouseDown = (row: number, col: number) => {
@@ -19,7 +19,7 @@ export function Grid({
     }
 
     setIsMouseDown(true);
-    const newGrid = createNewGrid(grid, row, col);
+    const newGrid = createNewGrid(grid, row, col, drawMode);
     setGrid(newGrid);
   };
 
@@ -37,7 +37,7 @@ export function Grid({
     }
 
     if (isMouseDown) {
-      const newGrid = createNewGrid(grid, row, col);
+      const newGrid = createNewGrid(grid, row, col, drawMode);
       setGrid(newGrid);
     }
   };
@@ -60,24 +60,33 @@ export function Grid({
       {grid.map((r, rowIndex) => (
         <div key={rowIndex} className="flex">
           {r.map((tile, tileIndex) => {
-            const { row, col, isEnd, isStart, isPath, isTraversed, isWall } =
-              tile;
-            return (
-              <Tile
-                key={tileIndex}
-                row={row}
-                col={col}
-                isEnd={isEnd}
-                isStart={isStart}
-                isPath={isPath}
-                isTraversed={isTraversed}
-                isWall={isWall}
-                handleMouseDown={() => handleMouseDown(row, col)}
-                handleMouseUp={() => handleMouseUp(row, col)}
-                handleMouseEnter={() => handleMouseEnter(row, col)}
-              />
-            );
-          })}
+  const {
+    row,
+    col,
+    isEnd,
+    isStart,
+    isPath,
+    isTraversed,
+    isWall,
+    weight, // <-- add this
+  } = tile;
+  return (
+    <Tile
+      key={tileIndex}
+      row={row}
+      col={col}
+      isEnd={isEnd}
+      isStart={isStart}
+      isPath={isPath}
+      isTraversed={isTraversed}
+      isWall={isWall}
+      weight={weight} // <-- add this
+      handleMouseDown={() => handleMouseDown(row, col)}
+      handleMouseUp={() => handleMouseUp(row, col)}
+      handleMouseEnter={() => handleMouseEnter(row, col)}
+    />
+  );
+})}
         </div>
       ))}
     </div>

@@ -1,6 +1,5 @@
-import { MAX_COLS, MAX_ROWS } from "./constants";
-import { GridType, TileType } from "./types";
-
+import { MAX_COLS, MAX_ROWS, WEIGHT_VALUE } from "./constants";
+import { DrawMode, GridType, TileType } from "./types";
 const createRow = (row: number, startTile: TileType, endTile: TileType) => {
   const currentRow = [];
   for (let col = 0; col < MAX_COLS; col++) {
@@ -10,6 +9,7 @@ const createRow = (row: number, startTile: TileType, endTile: TileType) => {
       isEnd: row === endTile.row && col === endTile.col,
       isWall: false,
       isPath: false,
+      weight: 1,
       distance: Infinity,
       isStart: row === startTile.row && col === startTile.col,
       isTraversed: false,
@@ -33,12 +33,27 @@ export const checkIfStartOrEnd = (row: number, col: number) => {
   );
 };
 
-export const createNewGrid = (grid: GridType, row: number, col: number) => {
+export const createNewGrid = (
+  grid: GridType,
+  row: number,
+  col: number,
+  drawMode: DrawMode = "WALL"
+) => {
   const newGrid = grid.slice();
-  const newTile = {
-    ...newGrid[row][col],
-    isWall: !newGrid[row][col].isWall,
-  };
+  const currentTile = newGrid[row][col];
+
+  const newTile =
+    drawMode === "WEIGHT"
+      ? {
+          ...currentTile,
+          isWall: false,
+          weight: currentTile.weight > 1 ? 1 : WEIGHT_VALUE,
+        }
+      : {
+          ...currentTile,
+          isWall: !currentTile.isWall,
+          weight: 1,
+        };
 
   newGrid[row][col] = newTile;
   return newGrid;
@@ -60,4 +75,27 @@ export const getRandInt = (min: number, max: number) => {
   min = Math.ceil(min);
   max = Math.floor(max);
   return Math.floor(Math.random() * (max - min) + min);
+};
+
+export const isInQueue = (tile: TileType, queue: TileType[]) => {
+  for (let i = 0; i < queue.length; i++) {
+    if (isEqual(tile, queue[i])) return true;
+  }
+  return false;
+};
+
+export const checkStack = (tile: TileType, stack: TileType[]) => {
+  for (let i = 0; i < stack.length; i++) {
+    if (isEqual(tile, stack[i])) return true;
+  }
+  return false;
+};
+
+export const dropFromQueue = (tile: TileType, queue: TileType[]) => {
+  for (let i = 0; i < queue.length; i++) {
+    if (isEqual(tile, queue[i])) {
+      queue.splice(i, 1);
+      break;
+    }
+  }
 };

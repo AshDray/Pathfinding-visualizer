@@ -7,6 +7,7 @@ import {
   TILE_STYLE,
   TRAVERSED_TILE_STYLE,
   WALL_TILE_STYLE,
+  WEIGHT_TILE_STYLE,
 } from "../utils/constants";
 
 interface MouseFunction {
@@ -21,6 +22,7 @@ export function Tile({
   isTraversed,
   isWall,
   isPath,
+  weight,
   handleMouseDown,
   handleMouseUp,
   handleMouseEnter,
@@ -32,24 +34,33 @@ export function Tile({
   isTraversed: boolean;
   isWall: boolean;
   isPath: boolean;
+  weight: number;
   handleMouseDown: MouseFunction;
   handleMouseUp: MouseFunction;
   handleMouseEnter: MouseFunction;
 }) {
-  let tileTypeStyle;
+  let tileTyleStyle;
 
   if (isStart) {
-    tileTypeStyle = START_TILE_STYLE;
+    tileTyleStyle = START_TILE_STYLE;
   } else if (isEnd) {
-    tileTypeStyle = END_TILE_STYLE;
+    tileTyleStyle = END_TILE_STYLE;
   } else if (isWall) {
-    tileTypeStyle = WALL_TILE_STYLE;
+    tileTyleStyle = WALL_TILE_STYLE;
   } else if (isPath) {
-    tileTypeStyle = PATH_TILE_STYLE;
+    tileTyleStyle =
+      weight > 1
+        ? `${PATH_TILE_STYLE} ring-2 ring-inset ring-amber-300`
+        : PATH_TILE_STYLE;
   } else if (isTraversed) {
-    tileTypeStyle = TRAVERSED_TILE_STYLE;
+    tileTyleStyle =
+      weight > 1
+        ? `${TRAVERSED_TILE_STYLE} ring-2 ring-inset ring-amber-400`
+        : TRAVERSED_TILE_STYLE;
+  } else if (weight > 1) {
+    tileTyleStyle = WEIGHT_TILE_STYLE;
   } else {
-    tileTypeStyle = TILE_STYLE;
+    tileTyleStyle = TILE_STYLE;
   }
 
   const borderStyle =
@@ -58,7 +69,7 @@ export function Tile({
 
   return (
     <div
-      className={twMerge(tileTypeStyle, borderStyle, edgeStyle)}
+      className={twMerge(tileTyleStyle, borderStyle, edgeStyle)}
       id={`${row}-${col}`}
       onMouseDown={() => handleMouseDown(row, col)}
       onMouseUp={() => handleMouseUp(row, col)}

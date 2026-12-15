@@ -25,6 +25,7 @@ export const resetGrid = ({
       tile.isPath = false;
       tile.parent = null;
       tile.isWall = false;
+      tile.weight = 1;
 
       if (!isEqual(startTile, tile) && !isEqual(endTile, tile)) {
         const tileElement = document.getElementById(`${tile.row}-${tile.col}`);

@@ -6,6 +6,7 @@ export const MAX_COLS = 49;
 export const START_TILE_CONFIGURATION = {
   row: 1,
   col: 1,
+  weight: 1,
   isEnd: false,
   isWall: false,
   isPath: false,
@@ -21,6 +22,7 @@ export const END_TILE_CONFIGURATION = {
   isEnd: true,
   isWall: false,
   isPath: false,
+  weight: 1,
   distance: 0,
   isStart: false,
   isTraversed: false,
@@ -34,6 +36,8 @@ export const START_TILE_STYLE = TILE_STYLE + " bg-green-500";
 export const END_TILE_STYLE = TILE_STYLE + " bg-red-600";
 export const WALL_TILE_STYLE = TILE_STYLE + " bg-gray-200";
 export const PATH_TILE_STYLE = TILE_STYLE + " bg-green-600";
+export const WEIGHT_VALUE = 5;
+export const WEIGHT_TILE_STYLE = TILE_STYLE + " bg-amber-600";
 
 export const MAZES: MazeSelectType[] = [
   { name: "No Maze", value: "NONE" },

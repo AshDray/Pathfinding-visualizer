@@ -1,5 +1,11 @@
 import { ReactNode, createContext, useState } from "react";
-import { AlgorithmType, GridType, MazeType } from "../utils/types";
+import {
+  AlgorithmType,
+  DrawMode,
+  GridType,
+  MazeType,
+  StatsType,
+} from "../utils/types";
 import { createGrid } from "../utils/helpers";
 import {
   END_TILE_CONFIGURATION,
@@ -15,6 +21,10 @@ interface PathfindingContextInterface {
   setGrid: (grid: GridType) => void;
   isGraphVisualized: boolean;
   setIsGraphVisualized: (isGraphVisualized: boolean) => void;
+  drawMode: DrawMode;
+  setDrawMode: (mode: DrawMode) => void;
+  stats: StatsType | null;
+  setStats: (stats: StatsType | null) => void;
 }
 
 export const PathfindingContext = createContext<
@@ -28,6 +38,8 @@ export const PathfindingProvider = ({ children }: { children: ReactNode }) => {
     createGrid(START_TILE_CONFIGURATION, END_TILE_CONFIGURATION)
   );
   const [isGraphVisualized, setIsGraphVisualized] = useState<boolean>(false);
+  const [drawMode, setDrawMode] = useState<DrawMode>("WALL");
+  const [stats, setStats] = useState<StatsType | null>(null);
 
   return (
     <PathfindingContext.Provider
@@ -40,6 +52,10 @@ export const PathfindingProvider = ({ children }: { children: ReactNode }) => {
         setGrid,
         isGraphVisualized,
         setIsGraphVisualized,
+        drawMode,
+        setDrawMode,
+        stats,
+        setStats,
       }}
     >
       {children}

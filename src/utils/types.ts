@@ -19,6 +19,7 @@ export type TileType = {
   isWall: boolean;
   isPath: boolean;
   distance: number;
+  weight: number;
   isTraversed: boolean;
   isStart: boolean;
   parent: TileType | null;
@@ -32,3 +33,12 @@ export interface SpeedSelectType {
   name: string;
   value: SpeedType;
 }
+
+export type DrawMode = "WALL" | "WEIGHT";
+
+export type StatsType = {
+  nodesExplored: number;
+  pathLength: number;
+  totalCost: number;
+  computeTime: number;
+};
