@@ -1,3 +1,4 @@
+import { runMazeAlgorithm } from "../utils/runMazeAlgorithm";
 import { MutableRefObject, useState } from "react";
 import { usePathfinding } from "../hooks/usePathfinding";
 import { useSpeed } from "../hooks/useSpeed";
@@ -31,21 +32,32 @@ export function Nav({
   const { startTile, endTile } = useTile();
   const { speed, setSpeed } = useSpeed();
 
-  const handleGenerateMaze = (selectedMaze: MazeType) => {
+  const handleGenerateMaze = async (selectedMaze: MazeType) => {
     if (selectedMaze === "NONE") {
       setMaze(selectedMaze);
       resetGrid({ grid, startTile, endTile });
       setGrid(grid.slice());
       setIsGraphVisualized(false);
-      setIsDisabled(false);
       return;
     }
 
     setMaze(selectedMaze);
+    setIsDisabled(true);
+    isVisualizationRunningRef.current = true;
+    resetGrid({ grid, startTile, endTile });
+
+    await runMazeAlgorithm({
+      maze: selectedMaze,
+      grid,
+      startTile,
+      endTile,
+      speed,
+    });
+
     setGrid(grid.slice());
     setIsGraphVisualized(false);
     setIsDisabled(false);
-    // Step 5 will wire runMazeAlgorithm here
+    isVisualizationRunningRef.current = false;
   };
 
   const handleRunVisualizer = () => {
